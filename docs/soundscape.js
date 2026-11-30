@@ -4,7 +4,7 @@
 window.VillageAudio = (() => {
   const KEY='menghui1995-sound-v2';
   const levels={theme:.60,village:.54,field:.74,grove:.68,river:.67,courtyard:.63,coop:.63,market:.89,street:.71,school:.64,classroom:.42,home:.48,shop:.43,arcade:.65,bowling:.62,night:.66,rain:.72,'roof-rain':.50,wind:.62,leaves:.46,spring:.30};
-  const places={village:'village',courtyard:'courtyard',farm:'field',coop:'coop',market:'market',street:'street',funstreet:'market',grove:'grove',picnic:'grove',arcade:'arcade',bowling:'bowling',home:'home',living:'home',bedroom:'home',bathroom:'home',storage:'home',shop:'shop',toyShop:'shop',snackShop:'shop',photoStudio:'home',bikeRepair:'shop',field:'field',river:'river',school:'school',classroom:'classroom',playground:'school',artroom:'classroom'};
+  const places={village:'village',courtyard:'courtyard',farm:'field',coop:'coop',market:'market',street:'street',funstreet:'market',grove:'grove',picnic:'grove',arcade:'arcade',bowling:'bowling',home:'home',living:'home',bedroom:'home',bathroom:'home',storage:'home',shop:'shop',toyShop:'shop',snackShop:'shop',photoStudio:'home',bikeRepair:'shop',deptStore:'shop',field:'field',river:'river',school:'school',classroom:'classroom',playground:'school',artroom:'classroom'};
   const out=new Set(['village','courtyard','farm','coop','market','street','funstreet','grove','picnic','field','river','school','playground']);
   const nature=new Set(['village','courtyard','farm','field','river','grove','picnic']);
   let enabled=true,ctx,master,noiseBuffer,button,theme,lastStep=0,hidden=false,themeStarted=false,themeFailed=false,unlocked=false;

@@ -1,5 +1,5 @@
 {
-  "version": 19,
+  "version": 21,
   "source": "https://menghui1995-xiaocun.r8ctsft66b.chatgpt.site/",
   "count": 1764,
   "parts": [
@@ -16,5 +16,6 @@
     "manifests/part-11.json",
     "manifests/part-12.json"
   ],
-  "revision": 2
+  "revision": 2,
+  "warning": "Running the importer overwrites docs/ with the external snapshot. Use the manual GitHub Actions workflow (type IMPORT) or set IMPORT_OVERWRITE=1. It should open a PR and must not be pushed straight to main."
 }

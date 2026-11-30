@@ -1,42 +1,47 @@
-name: Import and publish game v19
+name: Import game snapshot (manual)
+
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'import-manifest.json'
+    inputs:
+      confirm:
+        description: '输入 IMPORT 才会运行。此操作会用外部站点快照覆盖 docs/，并开出 PR，不会直接推送到 main。'
+        required: true
+        type: string
+
 permissions:
   contents: write
+  pull-requests: write
+
 jobs:
   import:
     runs-on: ubuntu-latest
     steps:
+      - name: Confirm intentional import
+        run: |
+          if [ "${{ github.event.inputs.confirm }}" != "IMPORT" ]; then
+            echo "未确认。请在输入框填写 IMPORT。此工作流会覆盖 docs/，并且不会直接修改 main。"
+            exit 1
+          fi
       - uses: actions/checkout@v4
       - name: Import verified public game assets
+        env:
+          IMPORT_OVERWRITE: "1"
         run: python3 scripts/import_game.py
-      - name: Commit standalone game
+      - name: Open pull request instead of pushing main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          branch="import/snapshot-${{ github.run_id }}"
+          git checkout -B "$branch"
           git add docs
-          git diff --cached --quiet || git commit -m 'Import complete game v19'
-          git push origin HEAD:main
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs
-  deploy:
-    needs: import
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - name: Publish GitHub Pages
-        uses: actions/deploy-pages@v4
-        id: deployment
+          if git diff --cached --quiet; then
+            echo "No changes to import."
+            exit 0
+          fi
+          git commit -m "Import game snapshot (does not merge to main)"
+          git push -u origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "Import game snapshot (review before merging)" \
+            --body "由手动工作流导入外部站点快照。请先核对是否会覆盖 docs/ 中的手改，再决定是否合并。此工作流不再直接推送 main，也不会部署 GitHub Pages。"

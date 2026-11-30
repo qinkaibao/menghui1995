@@ -25,4 +25,12 @@
 @keyframes ladybug-flight{0%,100%{left:25%;top:66%}19%{left:37%;top:52%}40%{left:60%;top:69%}58%{left:80%;top:41%}78%{left:53%;top:46%}}
 @keyframes cricket-hop{0%,100%{left:13%;top:80%}12%{left:13%;top:80%}22%{left:29%;top:54%}31%{left:41%;top:80%}43%{left:41%;top:80%}54%{left:58%;top:55%}63%{left:73%;top:80%}76%{left:73%;top:80%}88%{left:38%;top:55%}}
 @media(orientation:landscape) and (max-height:550px){.bug-field .bug-target{min-height:46px;padding:2px}.bug-field .bug-target .bug-art{width:32px;height:32px}.bug-field .bug-target small{font-size:9px}.wild-insect{width:27px}}
-@media(prefers-reduced-motion:reduce){.wild-insect{animation-duration:24s!important}.bug-field .bug-target{animation-duration:20s!important}.insect-wing{animation-duration:.8s!important}}
+@media(prefers-reduced-motion:reduce){
+  .wild-insect,.bug-field .bug-target,.insect-wing{animation:none!important;transform:none!important}
+  .wild-insect{left:28%;top:46%}
+  .wild-insect.dragonfly{left:68%;top:58%}
+  .bug-field .bug-target{left:22%;top:34%}
+  .bug-field .bug-target.ladybug{left:36%;top:62%}
+  .bug-field .bug-target.dragonfly{left:74%;top:42%}
+  .bug-field .bug-target.cricket{left:18%;top:78%}
+}

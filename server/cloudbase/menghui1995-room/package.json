@@ -1,0 +1,9 @@
+{
+  "name": "menghui1995-room",
+  "version": "1.0.0",
+  "description": "梦回1995 双人房间中转（CloudBase 云函数）",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "^3.10.0"
+  }
+}

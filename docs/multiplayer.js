@@ -2,7 +2,7 @@
 // Two independent real browser players. PeerJS brokers the encrypted WebRTC
 // data channel; no account, local save, chat history or camera is uploaded.
 window.Multiplayer=(()=>{
-  const RELAY='https://menghui1995-room.r8ctsft66b.chatgpt.site/room';let relayToken='',relayTimer=0,relayPendingClap=false,relayClaps=0,relayErrors=0;const VERSION=1, LIB='1.5.5', DIRS=['down','up','left','right'];
+  const RELAY='https://jpcrm2528800-d2gn2y85j9a2d680b-1462769606.ap-shanghai.app.tcloudbase.com/room';let relayToken='',relayTimer=0,relayPendingClap=false,relayClaps=0,relayErrors=0;const VERSION=1, LIB='1.5.5', DIRS=['down','up','left','right'];
   let peer=null, conn=null, role='', code='', secret=null, ready=false, remote=null, generation=0, timer=0, lastSent=0, lastPacket=0, lastRender=0, status='尚未联机', layer=null, remoteActor=null, frameKey='', score=0, libPromise=null, challenge='', openingScene=null, closing=false;
   const byId=id=>document.getElementById(id), enc=new TextEncoder();
   const hex=a=>Array.from(new Uint8Array(a),n=>n.toString(16).padStart(2,'0')).join('');

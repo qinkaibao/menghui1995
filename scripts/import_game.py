@@ -1,7 +1,15 @@
-"""Import the published v19 snapshot. Every file is verified before it is committed."""
+"""Import a published snapshot listed in import-manifest.json. Every file is verified before it is committed.
+
+This overwrites files under docs/. It is intentionally manual: the GitHub
+Actions workflow only runs on workflow_dispatch after typing IMPORT, and a local
+run requires IMPORT_OVERWRITE=1. Prefer opening a PR rather than pushing main.
+"""
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-import hashlib, json, time, urllib.request, urllib.parse
+import hashlib, json, os, time, urllib.request, urllib.parse
+
+if os.environ.get("IMPORT_OVERWRITE") != "1":
+    raise SystemExit("Refusing to import: this overwrites docs/. Set IMPORT_OVERWRITE=1 to continue.")
 
 ROOT = Path(__file__).resolve().parents[1]
 manifest = json.loads((ROOT / "import-manifest.json").read_text())

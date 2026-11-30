@@ -7,7 +7,7 @@ const PERIODS=[
  {id:'chinese',name:'语文课',start:480,end:520,scene:'classroom',kind:'quiz',icon:'📖'},
  {id:'math',name:'数学课',start:530,end:570,scene:'classroom',kind:'quiz',icon:'✏'},
  {id:'break',name:'大课间',start:570,end:600,scene:'playground',kind:'jump',icon:'◉'},
- {id:'ethics',name:'道德与法治课',start:600,end:640,scene:'classroom',kind:'quiz',icon:'♡'},
+ {id:'ethics',name:'思想品德课',start:600,end:640,scene:'classroom',kind:'quiz',icon:'♡'},
  {id:'art',name:'美术课',start:650,end:690,scene:'artroom',kind:'art',icon:'🎨'},
  {id:'lunch',name:'午饭与午休',start:690,end:800,scene:'school',kind:'lunch',icon:'🍚'},
  {id:'pe',name:'体育课',start:810,end:850,scene:'playground',kind:'run',icon:'🏃'},
